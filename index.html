@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="مكتب التميز الواضح للخدمات العامة في النماص. متخصصون في خدمات إيجار، مساند، الضمان المطور، وسلامة. إنجاز فوري ودقة عالية.">
+    <meta name="theme-color" content="#050505">
+    
+    <title>مكتب التميز الواضح للخدمات العامة 🌟</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { brand: { dark: '#050505', darker: '#080808' } },
+                    animation: { 'blink-full': 'blinkFull 2.5s linear infinite' },
+                    keyframes: { blinkFull: { '0%, 100%': { opacity: '1' }, '50%': { opacity: '0' } } }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Cairo', sans-serif; background-color: #050505; }
+        
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: #050505; border-left: 1px solid #171717; }
+        ::-webkit-scrollbar-thumb { background: #262626; border-radius: 10px; border: 3px solid #050505; }
+        ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+
+        /* الحل الجذري النهائي للطباعة - صفحة واحدة فقط */
+        @media print {
+            /* إخفاء كل محتوى الموقع تماماً من شجرة الطباعة */
+            .main-content-wrapper { display: none !important; }
+            
+            /* إظهار منطقة الطباعة فقط */
+            .print-only-area {
+                display: block !important;
+                visibility: visible !important;
+                position: absolute !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 100% !important;
+                background: white !important;
+                color: black !important;
+                padding: 20px !important;
+            }
+            .print-only-area * { visibility: visible !important; color: black !important; }
+            .bg-neutral-900, .bg-black\/40 { background: white !important; border: 1px solid #ddd !important; border-radius: 20px !important; }
+            .text-white, .text-neutral-400, .text-amber-500 { color: black !important; }
+            .hidden-print { display: none !important; }
+            
+            @page { margin: 1cm; size: auto; }
+        }
+
+        /* منع التمرير عند فتح المودال */
+        .modal-open { overflow: hidden; }
+    </style>
+</head>
+<body class="bg-brand-dark text-neutral-100 selection:bg-amber-500 selection:text-black overflow-x-hidden font-normal">
+
+    <script>
+        window.SITE_DATA = {
+            // الرابط الصحيح والمجرب (تم حذف حرف "ـ" الخطأ)
+            LOGO_URL: 'https://github.com/Mn3mBasha/mn3m.eg/blob/main/%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D8%B5%D9%88%D8%B1%D8%A9%20%D9%84%D9%84%D9%85%D9%88%D9%82%D8%B9.jpeg?raw=true',
+            SOCIAL: {
+                instagram: "https://www.instagram.com/calltamyoz/",
+                facebook: "https://www.facebook.com/profile.php?id=61585591093188"
+            },
+            CONTACT: {
+                primary: { name: "أبو ريان", phone: "0505493481", phoneFormatted: "050 549 3481", whatsapp: "966505493481", badge: "الرئيسي 🌟" },
+                secondary: { name: "أبو يحيى", phone: "0505291623", phoneFormatted: "050 529 1623" },
+                email: "CallTamyoz@gmail.com"
+            },
+            SERVICES: [
+                { id: 1, title: "مساند - إصدار تأشيرة عمالة", icon: "fa-solid fa-user-plus", desc: "إصدار تأشيرات العمالة المنزلية عبر منصة مساند بكل يسر وسهولة. ✨", reqs: ["الهوية الوطنية 🪪", "إثبات المقدرة المالية 💰", "سداد الرسوم الحكومية 💳"], time: "ساعة واحدة ⏳" },
+                { id: 2, title: "إيجار - عقود سكنية وتجارية", icon: "fa-solid fa-house", desc: "توثيق عقود الإيجار الموحدة لضمان الدعم الحكومي واثبات السكن بشكل رسمي. 📄", reqs: ["هوية الأطراف 👥", "صك العقار الإلكتروني 🏢"], time: "ساعة واحدة ⏳" },
+                { id: 3, title: "الضمان الاجتماعي المطور", icon: "fa-solid fa-wallet", desc: "دراسة الاستحقاق بدقة، رفع المرفقات، وإدارة ملف المستفيدين لضمان استمرار المعاش. 🤝", reqs: ["كشف حساب بنكي 📑", "عقد إيجار نشط 🏠"], time: "يوم عمل 📅" },
+                { id: 4, title: "إفراغ العقارات (ناجز)", icon: "fa-solid fa-arrow-right-arrow-left", desc: "نقل ملكية الأراضي والوحدات العقارية إلكترونياً وبشكل فوري عبر بوابة ناجز. ⚖️", reqs: ["صك إلكتروني محدث 📜", "أبشر مفعل للطرفين ✅"], time: "24 ساعة ⏱️" },
+                { id: 5, title: "سلامة - تراخيص الدفاع المدني", icon: "fa-solid fa-shield", desc: "إصدار وتجديد شهادات سلامة للمنشآت والمحلات التجارية لضمان بيئة آمنة. 🧯", reqs: ["فاتورة أدوات السلامة 🚒", "رخصة بلدية 🏢"], time: "2-5 أيام 🗓️" },
+                { id: 6, title: "قوى - الخدمات المهنية الشاملة", icon: "fa-solid fa-helmet-safety", desc: "توثيق العقود، نقل الكفالة، إصدار التأشيرات الفورية للشركات. 💼", reqs: ["سجل تجاري 📁", "اشتراك قوى نشط 🌐"], time: "ساعتان ⌛" },
+                { id: 7, title: "سكليف - إجازة مرضية فوري", icon: "fa-solid fa-stethoscope", desc: "إصدار الإجازات المرضية الفورية المعتمدة وربطها آلياً بمنصة صحتي. 🩺", reqs: ["رقم الهوية / الإقامة 🪪", "تاريخ بداية الإجازة 🗓️"], time: "فوري ⚡" },
+                { id: 8, title: "بطاقة سائق (هيئة النقل)", icon: "fa-solid fa-truck", desc: "إصدار بطاقة السائق النظامية لمزاولة نشاط النقل وتجديدها. 🚚", reqs: ["رخصة قيادة سارية 🚗", "فحص طبي مهني 🏥"], time: "24 ساعة ⏱️" }
+            ]
+        };
+    </script>
+
+    <div id="root">
+        <div class="fixed inset-0 bg-brand-dark flex flex-col items-center justify-center z-[9999]">
+            <div class="w-16 h-16 border-4 border-neutral-800 border-t-amber-500 rounded-full animate-spin mb-6"></div>
+            <h2 class="text-amber-500 text-xl font-bold animate-pulse">جاري التحميل...</h2>
+        </div>
+    </div>
+
+    <script type="text/babel">
+        const { useState, useMemo, useEffect } = React;
+        const { LOGO_URL, CONTACT, SERVICES, SOCIAL } = window.SITE_DATA;
+
+        const App = () => {
+            const [searchTerm, setSearchTerm] = useState('');
+            const [selectedService, setSelectedService] = useState(null);
+            const [isNavbarScrolled, setIsNavbarScrolled] = useState(false);
+            const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+            const [showScrollTop, setShowScrollTop] = useState(false);
+
+            useEffect(() => {
+                const handleScroll = () => {
+                    setIsNavbarScrolled(window.scrollY > 50);
+                    setShowScrollTop(window.scrollY > 400);
+                };
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const filteredServices = useMemo(() => {
+                const q = searchTerm.toLowerCase();
+                return SERVICES.filter(s => s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q));
+            }, [searchTerm]);
+
+            const qrCodeUrl = `https://chart.googleapis.com/chart?cht=qr&chl=${encodeURIComponent(window.location.href)}&chs=200x200&choe=UTF-8&chld=M|2`;
+
+            return (
+                <main className={selectedService ? "modal-open" : ""}>
+                    <div className="main-content-wrapper">
+                        {/* الهيدر */}
+                        <nav className={`fixed top-0 z-[100] w-full transition-all duration-300 ${isNavbarScrolled || isMobileMenuOpen ? 'bg-brand-dark/95 backdrop-blur-xl border-b border-neutral-800 py-3 shadow-lg' : 'bg-transparent py-6'}`}>
+                            <div className="max-w-7xl mx-auto px-4 flex justify-between items-center">
+                                <div className="flex items-center gap-4">
+                                    <img src={LOGO_URL} alt="Logo" className="w-12 h-12 rounded-xl border border-neutral-800 object-cover" />
+                                    <div>
+                                        <h1 className="text-xl font-bold text-white">التميز الواضح ✨</h1>
+                                        <p className="text-[9px] text-amber-500 font-bold uppercase tracking-widest leading-none">للخدمات العامة</p>
+                                    </div>
+                                </div>
+                                <div className="hidden md:flex gap-8 text-sm font-bold text-neutral-400">
+                                    <a href="#services" className="hover:text-amber-500 transition-all">الخدمات</a>
+                                    <a href="#features" className="hover:text-amber-500 transition-all">مميزاتنا</a>
+                                    <a href="#contact" className="hover:text-amber-500 transition-all">اتصل بنا</a>
+                                </div>
+                                <div className="flex items-center gap-4">
+                                    <div className="hidden md:flex gap-3 ml-4 border-l border-neutral-800 pl-4 font-bold">
+                                        <a href={SOCIAL.instagram} target="_blank" className="text-neutral-400 hover:text-pink-500 transition-all text-xl"><i className="fa-brands fa-instagram"></i></a>
+                                        <a href={SOCIAL.facebook} target="_blank" className="text-neutral-400 hover:text-blue-500 transition-all text-xl"><i className="fa-brands fa-facebook-f"></i></a>
+                                    </div>
+                                    <a href={`https://wa.me/${CONTACT.primary.whatsapp}`} target="_blank" className="bg-green-600 hover:bg-green-500 text-white px-6 py-2 rounded-full font-bold flex items-center gap-2 text-sm transition-all shadow-lg shadow-green-900/20">
+                                        <i className="fa-brands fa-whatsapp text-lg font-bold"></i> راسلنا
+                                    </a>
+                                    <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="md:hidden text-2xl text-neutral-300">
+                                        <i className={`fa-solid ${isMobileMenuOpen ? 'fa-xmark' : 'fa-bars'}`}></i>
+                                    </button>
+                                </div>
+                            </div>
+                            {isMobileMenuOpen && (
+                                <div className="md:hidden bg-brand-dark border-t border-neutral-800 p-8 flex flex-col gap-6 font-bold">
+                                    <a href="#services" onClick={() => setIsMobileMenuOpen(false)} className="text-xl font-bold">دليل الخدمات 📋</a>
+                                    <a href="#features" onClick={() => setIsMobileMenuOpen(false)} className="text-xl font-bold">لماذا نحن؟ 🌟</a>
+                                    <a href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="text-xl font-bold text-amber-500">تواصل معنا 📞</a>
+                                </div>
+                            )}
+                        </nav>
+
+                        {/* الهيرو */}
+                        <section className="relative pt-56 pb-44 text-center overflow-hidden">
+                            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,_rgba(245,158,11,0.12),transparent_50%)]"></div>
+                            <div className="max-w-4xl mx-auto px-4 relative z-10">
+                                <div className="inline-block bg-neutral-900/80 border border-neutral-800 px-6 py-2 rounded-full mb-10 animate-blink-full">
+                                    <span className="text-amber-500 text-xs font-bold tracking-widest uppercase font-bold">مكتبكم المعتمد في النماص 📍</span>
+                                </div>
+                                <h2 className="text-5xl md:text-8xl font-black mb-10 leading-tight text-white">بوابتك الرقمية 🚀<br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-amber-600">لإنجاز المعاملات</span></h2>
+                                <p className="text-neutral-400 text-lg md:text-2xl mb-14 font-medium max-w-2xl mx-auto leading-relaxed font-bold">إنجاز فوري ودقة عالية في كافة الخدمات الحكومية والإلكترونية. 🥇</p>
+                                <div className="flex flex-wrap justify-center gap-6">
+                                    <a href="#services" className="px-12 py-5 bg-amber-500 text-black font-black rounded-2xl hover:scale-105 transition-all shadow-xl shadow-amber-500/20 text-lg">استعرض الخدمات 📋</a>
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* الخدمات */}
+                        <section id="services" className="py-32 bg-brand-darker border-y border-neutral-900">
+                            <div className="max-w-7xl mx-auto px-4">
+                                <div className="flex flex-col md:flex-row justify-between items-end gap-10 mb-20 font-bold text-right">
+                                    <div>
+                                        <h3 className="text-4xl font-bold mb-3">دليل الخدمات الشامل 📋</h3>
+                                        <p className="text-neutral-500 text-lg">اختر الخدمة المطلوبة وسنقوم بإنجازها لك فوراً.</p>
+                                    </div>
+                                    <div className="w-full md:w-[450px] relative">
+                                        <i className="fa-solid fa-search absolute right-6 top-1/2 -translate-y-1/2 text-neutral-500"></i>
+                                        <input type="text" placeholder="ابحث عن خدمة..." className="w-full pr-14 pl-6 py-6 bg-black border border-neutral-800 rounded-3xl focus:border-amber-500 outline-none font-bold text-white transition-all shadow-2xl" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+                                    </div>
+                                </div>
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                    {filteredServices.map(service => (
+                                        <div key={service.id} className="group bg-neutral-900/40 p-10 rounded-[45px] border border-neutral-800 hover:border-amber-500 transition-all cursor-pointer" onClick={() => setSelectedService(service)}>
+                                            <div className="w-16 h-16 bg-neutral-900 text-amber-500 rounded-2xl flex items-center justify-center mb-8 text-2xl group-hover:bg-amber-500 group-hover:text-black transition-all"><i className={service.icon}></i></div>
+                                            <h4 className="text-2xl font-bold mb-4 text-white group-hover:text-amber-500 font-bold">{service.title}</h4>
+                                            <p className="text-neutral-500 leading-relaxed font-medium mb-10 line-clamp-2 font-bold">{service.desc}</p>
+                                            <div className="pt-6 border-t border-neutral-800 flex justify-between items-center text-xs font-bold text-neutral-400 font-bold">
+                                                <span>{service.time}</span><span className="text-amber-500 font-bold">عرض التفاصيل <i className="fa-solid fa-chevron-left ml-2"></i></span>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* المميزات */}
+                        <section id="features" className="py-32 bg-brand-dark font-bold">
+                            <div className="max-w-7xl mx-auto px-4">
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-12 font-bold">
+                                    <div className="text-right p-10 bg-neutral-900/30 rounded-[40px] border border-neutral-800 hover:border-amber-500/20 transition-all">
+                                        <div className="w-16 h-16 bg-amber-500/10 text-amber-500 rounded-2xl flex items-center justify-center text-2xl mb-6"><i className="fa-solid fa-bolt-lightning font-bold"></i></div>
+                                        <h5 className="text-2xl font-bold mb-4 text-white">إنجاز فوري ⚡</h5>
+                                        <p className="text-neutral-500 text-lg leading-relaxed font-bold">نحن ندرك قيمة وقتك، لذا نعمل بأنظمة متطورة لضمان أسرع تنفيذ ممكن.</p>
+                                    </div>
+                                    <div className="text-right p-10 bg-neutral-900/30 rounded-[40px] border border-neutral-800 hover:border-amber-500/20 transition-all">
+                                        <div className="w-16 h-16 bg-amber-500/10 text-amber-500 rounded-2xl flex items-center justify-center text-2xl mb-6"><i className="fa-solid fa-user-shield font-bold"></i></div>
+                                        <h5 className="text-2xl font-bold mb-4 text-white">خصوصية وأمان 🔒</h5>
+                                        <p className="text-neutral-500 text-lg leading-relaxed font-bold">بياناتك الشخصية ومعاملاتك تتم في بيئة آمنة تماماً وبسرية مطلقة.</p>
+                                    </div>
+                                    <div className="text-right p-10 bg-neutral-900/30 rounded-[40px] border border-neutral-800 hover:border-amber-500/20 transition-all">
+                                        <div className="w-16 h-16 bg-amber-500/10 text-amber-500 rounded-2xl flex items-center justify-center text-2xl mb-6"><i className="fa-solid fa-medal font-bold"></i></div>
+                                        <h5 className="text-2xl font-bold mb-4 text-white">دقة وخبرة 🎯</h5>
+                                        <p className="text-neutral-500 text-lg leading-relaxed font-bold">فريقنا ملم بكافة اللوائح والأنظمة لضمان قبول معاملتك من المرة الأولى.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* الفوتر */}
+                        <footer id="contact" className="bg-black pt-32 pb-16 text-right border-t border-neutral-900 font-bold">
+                            <div className="max-w-7xl mx-auto px-4 font-bold">
+                                <div className="grid grid-cols-1 lg:grid-cols-4 gap-16 mb-24 font-bold text-right">
+                                    <div className="lg:col-span-1 space-y-8 font-bold text-right flex flex-col items-end">
+                                        <div className="flex items-center gap-5">
+                                            <img src={LOGO_URL} className="w-16 h-16 rounded-2xl bg-white p-1 object-cover" />
+                                            <h2 className="text-2xl font-bold text-white leading-tight">التميز<br/>الواضح ✨</h2>
+                                        </div>
+                                        <p className="text-neutral-500 text-lg font-bold">نخدمكم بأمانة ودقة واحترافية من قلب النماص (حلباء). 🤝</p>
+                                        <div className="flex gap-5 pt-4">
+                                            <a href={SOCIAL.instagram} target="_blank" className="text-pink-500 text-2xl font-bold"><i className="fa-brands fa-instagram"></i></a>
+                                            <a href={SOCIAL.facebook} target="_blank" className="text-blue-500 text-2xl font-bold"><i className="fa-brands fa-facebook-f"></i></a>
+                                        </div>
+                                    </div>
+                                    <div className="lg:col-span-2 space-y-10 font-bold text-right">
+                                        <h4 className="text-white text-xl font-bold mb-8 border-r-4 border-amber-500 pr-5 font-bold uppercase tracking-widest">قنوات التواصل المباشر 📞</h4>
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-bold">
+                                            <div className="bg-neutral-900/40 p-6 rounded-[30px] border border-neutral-800 hover:border-amber-500/20 transition-all font-bold">
+                                                <p className="text-amber-500 text-sm font-bold mb-3">{CONTACT.primary.badge}</p>
+                                                <a href={`tel:${CONTACT.primary.phone}`} className="text-2xl font-black text-white block" dir="ltr">{CONTACT.primary.phoneFormatted}</a>
+                                            </div>
+                                            <div className="bg-neutral-900/40 p-6 rounded-[30px] border border-neutral-800 font-bold">
+                                                <p className="text-neutral-400 text-sm font-bold mb-3">👨‍💼 {CONTACT.secondary.name}</p>
+                                                <a href={`tel:${CONTACT.secondary.phone}`} className="text-2xl font-black text-white block font-bold" dir="ltr">{CONTACT.secondary.phoneFormatted}</a>
+                                            </div>
+                                            <div className="md:col-span-2 bg-neutral-900/40 p-5 rounded-[25px] border border-neutral-800 flex items-center gap-6 font-bold">
+                                                <i className="fa-solid fa-envelope text-amber-500 font-bold"></i>
+                                                <a href={`mailto:${CONTACT.email}`} className="text-lg font-bold text-neutral-300 font-bold">{CONTACT.email}</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="lg:col-span-1 flex flex-col items-center justify-center bg-neutral-900/20 p-8 rounded-[40px] border border-neutral-800 border-dashed font-bold">
+                                        <p className="text-sm font-bold text-amber-500 mb-6 uppercase tracking-widest font-bold">امسح الكود لزيارتنا 📱</p>
+                                        <div className="bg-white p-3 rounded-2xl shadow-2xl font-bold"><img src={qrCodeUrl} className="w-32 h-32" /></div>
+                                        <p className="text-[11px] text-neutral-600 mt-6 font-bold text-center">النماص - عسير</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </footer>
+                    </div>
+
+                    {/* المودال - منطقة الطباعة الحصرية */}
+                    {selectedService && (
+                        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 print-only-area">
+                            <div className="absolute inset-0 bg-black/95 backdrop-blur-md hidden-print" onClick={() => setSelectedService(null)}></div>
+                            <div className="bg-neutral-900 w-full max-w-2xl rounded-[50px] border border-neutral-800 relative z-10 p-10 md:p-14 text-right shadow-2xl font-bold">
+                                <button onClick={() => setSelectedService(null)} className="absolute top-8 left-8 text-neutral-500 hover:text-white text-3xl hidden-print transition-colors"><i className="fa-solid fa-xmark font-bold"></i></button>
+                                
+                                <h3 className="text-3xl md:text-4xl font-black mb-6 text-white leading-tight font-bold">{selectedService.title}</h3>
+                                <p className="text-neutral-400 text-lg mb-10 leading-relaxed font-bold">{selectedService.desc}</p>
+                                
+                                <div className="bg-black/40 p-10 rounded-[40px] border border-neutral-800 mb-10 font-bold">
+                                    <h4 className="text-amber-500 text-xs font-black mb-8 border-r-4 border-amber-500 pr-4 uppercase tracking-widest font-bold text-right">المتطلبات الرسمية المطلوبة 📋</h4>
+                                    <ul className="space-y-4 font-bold text-right">
+                                        {selectedService.reqs.map((r, i) => (
+                                            <li key={i} className="flex items-center justify-end gap-4 text-base font-bold text-neutral-200">
+                                                {r} <i className="fa-solid fa-check-circle text-amber-500 font-bold"></i>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+
+                                <div className="flex flex-col md:flex-row gap-4 hidden-print font-bold">
+                                    <a 
+                                        href={`https://wa.me/${CONTACT.primary.whatsapp}?text=${encodeURIComponent('مرحباً مكتب التميز الواضح، أريد الاستفسار عن خدمة: ' + selectedService.title)}`} 
+                                        target="_blank" 
+                                        className="flex-1 bg-green-600 text-white py-6 rounded-3xl font-black text-center flex items-center justify-center gap-4 text-xl shadow-xl shadow-green-900/20 hover:bg-green-500 transition-all font-bold"
+                                    >
+                                        <i className="fa-brands fa-whatsapp text-3xl font-bold"></i> اطلب الآن
+                                    </a>
+                                    <button 
+                                        onClick={() => window.print()} 
+                                        className="px-10 bg-neutral-800 text-white py-6 rounded-3xl font-bold flex items-center justify-center gap-3 hover:bg-neutral-700 transition-all shadow-lg font-bold"
+                                    >
+                                        <i className="fa-solid fa-print text-xl font-bold"></i> طباعة
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* زر الصعود */}
+                    <button onClick={() => window.scrollTo({top:0, behavior:'smooth'})} className={`fixed bottom-10 left-10 w-16 h-16 bg-amber-500 text-black rounded-full transition-all duration-500 shadow-2xl z-[150] hover:scale-110 flex items-center justify-center hidden-print ${showScrollTop ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'}`}>
+                        <i className="fa-solid fa-arrow-up text-xl font-black"></i>
+                    </button>
+                </main>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
